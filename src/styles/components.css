@@ -1,0 +1,99 @@
+@import './variables.css';
+
+/* Buttons */
+.btn-primary {
+  background: var(--color-charcoal);
+  color: var(--color-off-white);
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  border: none;
+  font-family: var(--font-primary);
+  font-size: 16px;
+  font-weight: 400;
+  cursor: pointer;
+  box-shadow: var(--shadow-button-inset);
+  transition: opacity 0.15s ease;
+}
+.btn-primary:hover { opacity: 0.85; }
+.btn-primary:active { opacity: 0.8; }
+.btn-primary:focus { box-shadow: var(--shadow-focus); outline: none; }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-charcoal);
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-interactive);
+  font-family: var(--font-primary);
+  font-size: 16px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+.btn-ghost:hover { background: var(--color-surface-hover); }
+.btn-ghost:active { opacity: 0.8; }
+
+/* Cards */
+.card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-passive);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+
+/* Inputs */
+.input-field {
+  background: var(--color-bg);
+  color: var(--color-charcoal);
+  border: 1px solid var(--color-border-passive);
+  border-radius: var(--radius-md);
+  font-family: var(--font-primary);
+  font-size: 16px;
+  padding: 10px 14px;
+  width: 100%;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+  resize: vertical;
+}
+.input-field:focus {
+  border-color: var(--color-border-interactive);
+  box-shadow: var(--shadow-focus);
+}
+.input-field::placeholder { color: var(--color-muted); }
+
+/* Severity badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--color-border-passive);
+}
+.badge-critical { background: #fef2f2; color: #dc2626; border-color: #fca5a5; }
+.badge-high     { background: #fff7ed; color: #ea580c; border-color: #fdba74; }
+.badge-medium   { background: #fefce8; color: #ca8a04; border-color: #fde047; }
+.badge-low      { background: #f0fdf4; color: #16a34a; border-color: #86efac; }
+
+/* Confidence bar */
+.confidence-bar {
+  height: 6px;
+  background: var(--color-border-passive);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+.confidence-bar-fill {
+  height: 100%;
+  background: var(--color-charcoal);
+  border-radius: var(--radius-pill);
+  transition: width 0.6s ease;
+}
+
+/* Divider */
+.divider {
+  border: none;
+  border-top: 1px solid var(--color-border-passive);
+  margin: 20px 0;
+}
