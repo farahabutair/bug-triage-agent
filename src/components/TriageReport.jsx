@@ -1,12 +1,11 @@
 import '../styles/components.css';
 import '../styles/layout.css';
-import { AlertTriangle, Bug, Code2, GitBranch, FlaskConical, User, Layers } from 'lucide-react';
-
-const SEVERITY_LABEL = {
-  critical: '🔴 Critical',
-  high: '🟠 High',
-  medium: '🟡 Medium',
-  low: '🟢 Low',
+import { AlertTriangle, Layers, User, Search, GitPullRequest, FlaskConical, GitBranch } from 'lucide-react';
+const SEVERITY_CONFIG = {
+  critical: { label: 'Critical', color: '#dc2626' },
+  high: { label: 'High', color: '#ea580c' },
+  medium: { label: 'Medium', color: '#ca8a04' },
+  low: { label: 'Low', color: '#16a34a' },
 };
 
 function ConfidenceBar({ value }) {
@@ -22,20 +21,20 @@ function ConfidenceBar({ value }) {
   );
 }
 
-function Section({ title, children }) {
+function Section({ icon, title, children }) {
   return (
     <div style={{ marginBottom: 28 }}>
-     <div className="section-label" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-  <Layers size={11} />
-  AFFECTED MODULE
-</div>
+      <div className="section-label" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+        {icon}
+        {title}
+      </div>
       {children}
     </div>
   );
 }
 
 export default function TriageReport({ report, onReset }) {
-  const severityClass = `badge badge-${report.severity}`;
+  const severityConfig = SEVERITY_CONFIG[report.severity] || { label: report.severity, color: '#5f5f5d' };
 
   function copyGithubIssue() {
     const text = `# ${report.githubIssueDraft?.title}\n\n${report.githubIssueDraft?.body}`;
@@ -55,7 +54,10 @@ export default function TriageReport({ report, onReset }) {
             </p>
           </div>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-            <span className={severityClass}>{SEVERITY_LABEL[report.severity] || report.severity}</span>
+            <span className={`badge badge-${report.severity}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+  <span style={{ width: 8, height: 8, borderRadius: '50%', background: severityConfig.color, display: 'inline-block' }} />
+  {severityConfig.label}
+</span>
             <button className="btn-ghost" style={{ fontSize: 13, padding: '5px 12px' }} onClick={onReset}>
               New Triage
             </button>
@@ -66,21 +68,27 @@ export default function TriageReport({ report, onReset }) {
       {/* Meta row */}
       <div className="grid-2" style={{ marginBottom: 16 }}>
         <div className="card">
-          <div className="section-label">Affected Module</div>
+          <div className="section-label" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <Layers size={11} />
+            AFFECTED MODULE
+          </div>
           <div className="section-title">{report.affectedModule}</div>
         </div>
         <div className="card">
-          <div className="section-label">Suggested Owner</div>
+          <div className="section-label" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <User size={11} />
+            SUGGESTED OWNER
+          </div>
           <div className="section-title">{report.suggestedOwner}</div>
         </div>
       </div>
 
       {/* Root causes */}
       <div className="card" style={{ marginBottom: 16 }}>
-        <Section title="Root Cause Candidates">
+        <Section icon={<Search size={11} />} title="ROOT CAUSE CANDIDATES">
           {report.rootCauseCandidates?.map((rc, i) => (
             <div key={i} style={{ marginBottom: i < report.rootCauseCandidates.length - 1 ? 20 : 0 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
+              <div style={{ marginBottom: 6 }}>
                 <span style={{ fontWeight: 500, fontSize: 15, color: 'var(--color-charcoal)' }}>
                   {i + 1}. {rc.cause}
                 </span>
@@ -96,7 +104,7 @@ export default function TriageReport({ report, onReset }) {
       {/* Debugging + Reproduction */}
       <div className="grid-2" style={{ marginBottom: 16 }}>
         <div className="card">
-          <Section title="Debugging Steps">
+          <Section icon={<AlertTriangle size={11} />} title="DEBUGGING STEPS">
             <ol style={{ paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 8 }}>
               {report.debuggingSteps?.map((step, i) => (
                 <li key={i} style={{ fontSize: 14, color: 'var(--color-charcoal)', lineHeight: 1.5 }}>{step}</li>
@@ -105,7 +113,7 @@ export default function TriageReport({ report, onReset }) {
           </Section>
         </div>
         <div className="card">
-          <Section title="Reproduction Steps">
+          <Section icon={<GitPullRequest size={11} />} title="REPRODUCTION STEPS">
             <ol style={{ paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 8 }}>
               {report.reproductionSteps?.map((step, i) => (
                 <li key={i} style={{ fontSize: 14, color: 'var(--color-charcoal)', lineHeight: 1.5 }}>{step}</li>
@@ -118,7 +126,7 @@ export default function TriageReport({ report, onReset }) {
       {/* Suggested tests */}
       {report.suggestedTests?.length > 0 && (
         <div className="card" style={{ marginBottom: 16 }}>
-          <Section title="Suggested Tests to Reproduce">
+          <Section icon={<FlaskConical size={11} />} title="SUGGESTED TESTS TO REPRODUCE">
             <ul style={{ paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 6 }}>
               {report.suggestedTests.map((t, i) => (
                 <li key={i} style={{ fontSize: 14, color: 'var(--color-charcoal)' }}>{t}</li>
@@ -132,7 +140,10 @@ export default function TriageReport({ report, onReset }) {
       {report.githubIssueDraft && (
         <div className="card">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-            <div className="section-label" style={{ marginBottom: 0 }}>GitHub Issue Draft</div>
+            <div className="section-label" style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 0 }}>
+  <GitBranch size={11} />
+  GITHUB ISSUE DRAFT
+</div>
             <button className="btn-primary" style={{ fontSize: 13, padding: '6px 14px' }} onClick={copyGithubIssue}>
               Copy to Clipboard
             </button>
